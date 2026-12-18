@@ -16,7 +16,7 @@ const sentryWebpackPluginOptions = {
 /** @type {import('next').NextConfig} */
 const nextConfig = withSentryConfig(
   {
-    // Disabled due to react-embed
+    // Originally disabled due to react-embed (now removed)
     // reactStrictMode: true,
 
     async rewrites() {
