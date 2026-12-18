@@ -1,26 +1,17 @@
 'use client';
 
-import dynamic from 'next/dynamic';
 import LiteYouTubeEmbed from 'react-lite-youtube-embed';
-import { TwitterTweetEmbed } from 'react-twitter-embed';
+import { Tweet } from 'react-tweet';
 import { WIDE_WRAPPER } from 'src/lib/rehypePrettyCode';
-import Iframely from './Iframely';
+import Instagram, { getInstagramEmbedUrl } from './Instagram';
 
-const ReactEmbed = dynamic(() => import('react-embed'), { ssr: false });
-
-export default function Embed({
-  url,
-  type,
-  id,
-}: {
+type EmbedProps = {
   url?: string;
   type?: 'YouTube' | 'Twitter';
   id?: string;
-}) {
-  if (url && url.includes('instagram.com')) {
-    return <Iframely url={url} />;
-  }
+};
 
+export default function Embed({ url, type, id }: EmbedProps) {
   if (type === 'YouTube' && id) {
     return (
       <div className={`${WIDE_WRAPPER} w-screen lg:w-[56rem]`}>
@@ -30,12 +21,27 @@ export default function Embed({
   }
 
   if (type === 'Twitter' && id) {
-    return <TwitterTweetEmbed tweetId={id} />;
+    return (
+      <div className="flex justify-center">
+        <Tweet id={id} apiUrl={`/api/tweet/${id}`} />
+      </div>
+    );
   }
 
-  if (url) {
-    return <ReactEmbed url={url} />;
+  if (!url) {
+    return null;
   }
 
-  return null;
+  const instagramEmbedUrl = getInstagramEmbedUrl(url);
+  if (instagramEmbedUrl) {
+    return <Instagram embedUrl={instagramEmbedUrl} />;
+  }
+
+  return (
+    <p>
+      <a href={url} rel="noreferrer" target="_blank">
+        {url}
+      </a>
+    </p>
+  );
 }
