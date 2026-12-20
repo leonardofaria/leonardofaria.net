@@ -10,3 +10,4 @@ export { Main } from './Main';
 export { PageNav } from './PageNav';
 export { SegmentedControl } from './SegmentedControl';
 export { SocialNav } from './SocialNav';
+export { TitleTransition } from './TitleTransition';
