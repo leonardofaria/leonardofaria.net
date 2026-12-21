@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ReactNode, ViewTransition } from 'react';
 
 export function Main({
   children,
@@ -9,12 +9,13 @@ export function Main({
   className?: string;
 }) {
   return (
-    <main
-      className={`mx-auto mt-24 w-full max-w-7xl flex-1 text-charade-700 ${className}`}
-      style={{ viewTransitionName: 'main-content' }}
-      {...rest}
-    >
-      {children}
-    </main>
+    <ViewTransition name="main-content">
+      <main
+        className={`mx-auto mt-24 w-full max-w-7xl flex-1 text-charade-700 ${className}`}
+        {...rest}
+      >
+        {children}
+      </main>
+    </ViewTransition>
   );
 }

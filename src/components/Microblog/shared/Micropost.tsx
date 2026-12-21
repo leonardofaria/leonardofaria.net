@@ -4,7 +4,7 @@ import { useMDXComponent } from '@content-collections/mdx/react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Playground } from 'src/components/Playground';
-import { A, Badge, H1 } from 'src/components/UI';
+import { A, Badge, H1, TitleTransition } from 'src/components/UI';
 import { type Micropost as MicropostType } from 'src/lib/content';
 import { CONTENT_STYLES_WRAPPER } from 'src/lib/rehypePrettyCode';
 import { formatPublishedDate } from 'src/lib/utils';
@@ -44,9 +44,14 @@ export default function Micropost({ micropost }: { micropost: MicropostType }) {
         </small>
 
         <H1>
-          <Link className="p-name u-url" href={`/microblog/${slug}`}>
-            {title}
-          </Link>
+          <TitleTransition permalink={`/microblog/${slug}`}>
+            <Link
+              className="p-name u-url inline-block"
+              href={`/microblog/${slug}`}
+            >
+              {title}
+            </Link>
+          </TitleTransition>
         </H1>
       </header>
 

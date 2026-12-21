@@ -44,6 +44,9 @@ const nextConfig = withSentryConfig(
     },
 
     experimental: {
+      // Enables React's <ViewTransition> for App Router navigations
+      viewTransition: true,
+
       // The output of our getServerSideProps() return large chunks of
       // data because it contains our rendered Markdown.
       // The default, for a "Large Page Data" warning is 128KB

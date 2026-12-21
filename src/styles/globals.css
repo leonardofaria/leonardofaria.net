@@ -15,6 +15,25 @@
   animation: 150ms ease-out 150ms both fade-in;
 }
 
+/* Post titles morph between list pages and the post page */
+::view-transition-group(.post-title) {
+  animation-duration: 350ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+::view-transition-old(.post-title),
+::view-transition-new(.post-title) {
+  animation-duration: 350ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 @keyframes fade-out {
   from {
     opacity: 1;

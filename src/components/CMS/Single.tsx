@@ -13,7 +13,16 @@ import { normalizeHeadings } from '../../lib/headings';
 import Embed from '../Embed';
 import IframeResizer from '../Embed/IframeResizer';
 import { Playground } from '../Playground';
-import { A, Article, Badge, Footer, H1, Header, Main } from '../UI';
+import {
+  A,
+  Article,
+  Badge,
+  Footer,
+  H1,
+  Header,
+  Main,
+  TitleTransition,
+} from '../UI';
 import { Interactions } from './shared/Interactions';
 import { TableOfContents } from './shared/TableOfContents';
 
@@ -59,9 +68,11 @@ export default function Single({
             )}
 
             <H1>
-              <Link className="p-name u-url" href={permalink}>
-                {title}
-              </Link>
+              <TitleTransition permalink={permalink}>
+                <Link className="p-name u-url inline-block" href={permalink}>
+                  {title}
+                </Link>
+              </TitleTransition>
             </H1>
           </header>
 

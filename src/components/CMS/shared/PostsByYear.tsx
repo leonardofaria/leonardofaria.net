@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Badge } from 'src/components/UI/Badge';
+import { TitleTransition } from 'src/components/UI/TitleTransition';
 import { type Micropost, type Post } from 'src/lib/content';
 import { formatPublishedDate } from 'src/lib/utils';
 
@@ -38,7 +39,9 @@ export function PostsByYear({
                     {type === 'Micropost' && (
                       <Badge variation="primary">MICROPOST</Badge>
                     )}
-                    <h3 className="text-lg lg:text-xl">{title}</h3>
+                    <TitleTransition permalink={permalink}>
+                      <h3 className="text-lg lg:text-xl">{title}</h3>
+                    </TitleTransition>
                   </span>
                 </Link>
               </span>

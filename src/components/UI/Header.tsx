@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, ViewTransition } from 'react';
 import { BiMenu } from 'react-icons/bi';
 import { MdClose } from 'react-icons/md';
 import { LARGE_SCREEN_BREAKPOINT } from '../../lib/constants';
@@ -64,58 +64,57 @@ export function Header() {
         />
       </div>
 
-      <header
-        className="fixed z-20 my-2 w-full"
-        style={{ viewTransitionName: 'header' }}
-      >
-        <div className="relative mx-auto max-w-7xl">
-          <div
-            className={`relative z-10 flex items-center justify-between px-6 py-4 md:justify-start md:space-x-10 lg:px-8 ${mobileBackgroundClasses}`}
-          >
-            <div className="flex justify-start lg:w-0 lg:flex-1">
-              <Link
-                className="h-card flex shrink-0 text-3xl font-semibold leading-10 tracking-tighter text-amethyst-smoke-800"
-                href="/"
-                rel="me"
-              >
-                Leonardo Faria
-              </Link>
+      <ViewTransition name="header">
+        <header className="fixed z-20 my-2 w-full">
+          <div className="relative mx-auto max-w-7xl">
+            <div
+              className={`relative z-10 flex items-center justify-between px-6 py-4 md:justify-start md:space-x-10 lg:px-8 ${mobileBackgroundClasses}`}
+            >
+              <div className="flex justify-start lg:w-0 lg:flex-1">
+                <Link
+                  className="h-card flex shrink-0 text-3xl font-semibold leading-10 tracking-tighter text-amethyst-smoke-800"
+                  href="/"
+                  rel="me"
+                >
+                  Leonardo Faria
+                </Link>
+              </div>
+
+              {isDesktop ? (
+                <>
+                  <nav className="hidden space-x-10 md:flex">
+                    <PageNav />
+                  </nav>
+
+                  <nav className="hidden items-center justify-end md:flex md:flex-1 lg:w-0">
+                    <SocialNav />
+                  </nav>
+                </>
+              ) : (
+                <ToggleButton setShowMenu={setShowMenu} showMenu={showMenu} />
+              )}
+
+              {showMenu ? (
+                <div className="absolute right-8 top-16 flex flex-col items-center rounded-md bg-white shadow lg:relative lg:right-0 lg:top-0 lg:flex-row lg:bg-transparent lg:shadow-none">
+                  <nav
+                    className={`${pageNavClasses} w-full p-4 text-charade-600 lg:order-last lg:ml-3 lg:w-auto lg:p-0`}
+                  >
+                    <SocialNav />
+                  </nav>
+
+                  <nav
+                    className={`${pageNavClasses} w-full p-4 text-charade-600 lg:w-auto lg:p-0`}
+                  >
+                    <PageNav />
+                  </nav>
+                </div>
+              ) : null}
             </div>
 
-            {isDesktop ? (
-              <>
-                <nav className="hidden space-x-10 md:flex">
-                  <PageNav />
-                </nav>
-
-                <nav className="hidden items-center justify-end md:flex md:flex-1 lg:w-0">
-                  <SocialNav />
-                </nav>
-              </>
-            ) : (
-              <ToggleButton setShowMenu={setShowMenu} showMenu={showMenu} />
-            )}
-
-            {showMenu ? (
-              <div className="absolute right-8 top-16 flex flex-col items-center rounded-md bg-white shadow lg:relative lg:right-0 lg:top-0 lg:flex-row lg:bg-transparent lg:shadow-none">
-                <nav
-                  className={`${pageNavClasses} w-full p-4 text-charade-600 lg:order-last lg:ml-3 lg:w-auto lg:p-0`}
-                >
-                  <SocialNav />
-                </nav>
-
-                <nav
-                  className={`${pageNavClasses} w-full p-4 text-charade-600 lg:w-auto lg:p-0`}
-                >
-                  <PageNav />
-                </nav>
-              </div>
-            ) : null}
+            {isDesktop && <div className={backgroundClasses} />}
           </div>
-
-          {isDesktop && <div className={backgroundClasses} />}
-        </div>
-      </header>
+        </header>
+      </ViewTransition>
     </>
   );
 }
