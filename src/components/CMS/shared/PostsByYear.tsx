@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Badge } from 'src/components/UI/Badge';
+import { TitleLink } from 'src/components/UI/TitleLink';
 import { TitleTransition } from 'src/components/UI/TitleTransition';
 import { type Micropost, type Post } from 'src/lib/content';
 import { formatPublishedDate } from 'src/lib/utils';
@@ -33,7 +34,7 @@ export function PostsByYear({
               <div className="absolute -inset-4 z-0 hidden scale-95 rounded bg-white opacity-0 transition group-hover:scale-100 group-hover:opacity-100 lg:block" />
 
               <span className="relative z-10 tracking-tight">
-                <Link className="no-underline" href={permalink}>
+                <TitleLink className="no-underline" href={permalink}>
                   {/* <span className="h-100 w-100 absolute -inset-4 z-20 rounded bg-black opacity-40" /> */}
                   <span className="relative z-10 flex items-center gap-2">
                     {type === 'Micropost' && (
@@ -43,7 +44,7 @@ export function PostsByYear({
                       <h3 className="text-lg lg:text-xl">{title}</h3>
                     </TitleTransition>
                   </span>
-                </Link>
+                </TitleLink>
               </span>
 
               <small className="relative z-10 my-2 flex items-center gap-3 text-sm">

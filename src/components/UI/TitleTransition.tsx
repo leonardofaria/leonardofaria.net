@@ -1,5 +1,8 @@
 import { ViewTransition, type ReactNode } from 'react';
 
+// Transition type added by <TitleLink> when the user clicks a post title.
+export const POST_TITLE_TRANSITION = 'post-title';
+
 // view-transition-name must be a valid CSS ident and unique per page.
 function titleTransitionName(permalink: string): string {
   return `title-${permalink.replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
@@ -7,8 +10,9 @@ function titleTransitionName(permalink: string): string {
 
 /**
  * Morphs a post title between list pages (home, archives, microblog, tags)
- * and the post page. Only animates when the same title exists on both sides;
- * unmatched titles stay static so long lists don't spawn hundreds of groups.
+ * and the post page, but only for navigations started by clicking a title
+ * (<TitleLink>). Other navigations, like going from home to archives, leave
+ * titles static even though the same posts appear on both pages.
  */
 export function TitleTransition({
   permalink,
@@ -21,7 +25,7 @@ export function TitleTransition({
     <ViewTransition
       default="none"
       name={titleTransitionName(permalink)}
-      share="post-title"
+      share={{ [POST_TITLE_TRANSITION]: 'post-title', default: 'none' }}
     >
       {children}
     </ViewTransition>
