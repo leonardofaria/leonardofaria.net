@@ -21,6 +21,7 @@ import {
   H1,
   Header,
   Main,
+  TitleLink,
   TitleTransition,
 } from '../UI';
 import { Interactions } from './shared/Interactions';
@@ -69,9 +70,12 @@ export default function Single({
 
             <H1>
               <TitleTransition permalink={permalink}>
-                <Link className="p-name u-url inline-block" href={permalink}>
+                <TitleLink
+                  className="p-name u-url inline-block"
+                  href={permalink}
+                >
                   {title}
-                </Link>
+                </TitleLink>
               </TitleTransition>
             </H1>
           </header>
